@@ -1,11 +1,8 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { portfolioData } from '../data/portfolioData';
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaPaperPlane } from 'react-icons/fa';
 import '../components/Portfolio/Portfolio.css';
 import '../App.css';
-
-const API_URL = process.env.REACT_APP_API_URL || "https://portfolio-2tv3.onrender.com/api";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -14,7 +11,6 @@ const Contact = () => {
     message: "",
   });
   const [status, setStatus] = useState({ type: "", message: "" });
-  const [loading, setLoading] = useState(false);
 
   const contactInfo = portfolioData.contact;
 
@@ -187,7 +183,6 @@ const Contact = () => {
               <button
                 type="submit"
                 className="btn-primary"
-                disabled={loading}
                 style={{
                   marginTop: '1rem',
                   display: 'flex',
@@ -197,11 +192,7 @@ const Contact = () => {
                   width: '100%'
                 }}
               >
-                {loading ? "Sending..." : (
-                  <>
-                    <FaPaperPlane /> Send Message
-                  </>
-                )}
+                <FaPaperPlane /> Send Message
               </button>
             </form>
           </div>
