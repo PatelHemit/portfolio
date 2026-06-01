@@ -24,25 +24,26 @@ const ContactSection = () => {
         });
     };
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
-        setLoading(true);
         setStatus({ type: "", message: "" });
 
-        try {
-            const response = await axios.post(`${API_URL}/contact`, formData);
-            setStatus({ type: "success", message: response.data.message });
-            setFormData({ name: "", email: "", message: "" });
-        } catch (error) {
-            setStatus({
-                type: "error",
-                message:
-                    error.response?.data?.message ||
-                    "Failed to send message. Please try again.",
-            });
-        } finally {
-            setLoading(false);
-        }
+        const subject = encodeURIComponent(`Portfolio Message from ${formData.name}`);
+        const body = encodeURIComponent(
+            `Hi Hemit,\n\nYou have received a new message from your portfolio website:\n\n` +
+            `Name: ${formData.name}\n` +
+            `Email: ${formData.email}\n\n` +
+            `Message:\n${formData.message}`
+        );
+
+        const mailtoLink = `mailto:${contactInfo.email}?subject=${subject}&body=${body}`;
+        window.location.href = mailtoLink;
+
+        setStatus({
+            type: "success",
+            message: "Opening your email app to send the message! Thank you."
+        });
+        setFormData({ name: "", email: "", message: "" });
     };
 
     return (
